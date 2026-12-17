@@ -13,7 +13,7 @@ class AppColors {
   static const Color background = Colors.white;
   static const Color gradientStart = Color(0xFF55BFFF);
   static const Color gradientMiddle = Color(0xFFEAF7FF);
-
+  static const Color waveBack = Color(0xFF8ED6FF);
   // Other colors
   static const Color white = Colors.white;
 }

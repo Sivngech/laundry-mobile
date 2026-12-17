@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:luandry_app/pages/sign_up.dart';
 import 'package:luandry_app/theme/app_btn.dart';
 import 'package:luandry_app/theme/app_color.dart';
 import 'package:luandry_app/theme/app_text.dart';
@@ -7,6 +8,10 @@ class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
   void _onSignUp(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const SignUpScreen()),
+    );
     // TODO: ភ្ជាប់ទៅទំព័រ Create Account (03 Create Account)
   }
 
@@ -17,15 +22,15 @@ class WelcomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.background,
       body: Column(
         children: [
-          // រលកពណ៌ខៀវនៅផ្នែកខាងលើដូចក្នុង design
+          // Top wave ២ ស្រទាប់
           SizedBox(
             width: double.infinity,
-            height: 110,
+            height: 125,
             child: CustomPaint(
-              painter: _TopWavePainter(color: AppColors.gradientStart),
+              painter: _TopWavePainter(frontColor: AppColors.gradientStart),
             ),
           ),
 
@@ -40,19 +45,23 @@ class WelcomeScreen extends StatelessWidget {
                     const Spacer(flex: 1),
 
                     // ចំណងជើង Welcome!
-                    const Text(
+                    Text(
                       'Welcome!',
                       textAlign: TextAlign.center,
-                      style: AppText.heading,
+                      style: AppText.heading.copyWith(
+                        color: AppColors.textPrimary,
+                      ),
                     ),
 
                     const SizedBox(height: 6),
 
                     // អក្សររង
-                    const Text(
+                    Text(
                       'Find the things that you love!',
                       textAlign: TextAlign.center,
-                      style: AppText.subtitle,
+                      style: AppText.subtitle.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
                     ),
 
                     const Spacer(flex: 2),
@@ -66,7 +75,7 @@ class WelcomeScreen extends StatelessWidget {
 
                     const Spacer(flex: 2),
 
-                    // ប៊ូតុង Sign Up (ប្រើ AppButton ដែលមានស្រាប់)
+                    // ប៊ូតុង Sign Up
                     AppButton(
                       text: 'Sign Up',
                       onPressed: () => _onSignUp(context),
@@ -74,16 +83,16 @@ class WelcomeScreen extends StatelessWidget {
 
                     const SizedBox(height: 14),
 
-                    // ប៊ូតុង Login (outlined ពណ៌ខៀវដូចក្នុង design)
+                    // ប៊ូតុង Login
                     SizedBox(
                       width: double.infinity,
                       height: 50,
                       child: OutlinedButton(
                         onPressed: () => _onLogin(context),
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: const Color(0xFF0A93D5),
+                          foregroundColor: AppColors.primary,
                           side: const BorderSide(
-                            color: Color(0xFF0A93D5),
+                            color: AppColors.primary,
                             width: 1.5,
                           ),
                           shape: RoundedRectangleBorder(
@@ -113,36 +122,57 @@ class WelcomeScreen extends StatelessWidget {
 }
 
 class _TopWavePainter extends CustomPainter {
-  final Color color;
+  final Color frontColor;
 
-  const _TopWavePainter({required this.color});
+  const _TopWavePainter({required this.frontColor});
 
   @override
   void paint(Canvas canvas, Size size) {
-    final Paint paint = Paint()..color = color;
-
-    final Path path = Path()
-      ..lineTo(0, size.height * 0.65)
+    // ស្រទាប់ទី ២ (ខាងក្រោម ប្រើ AppColors.waveBack ផ្ទាល់)
+    final Paint backPaint = Paint()..color = AppColors.waveBack;
+    final Path backPath = Path()
+      ..lineTo(0, size.height * 0.78)
       ..quadraticBezierTo(
-        size.width * 0.25,
-        size.height * 0.95,
-        size.width * 0.52,
-        size.height * 0.68,
+        size.width * 0.28,
+        size.height * 1.02,
+        size.width * 0.56,
+        size.height * 0.74,
       )
       ..quadraticBezierTo(
-        size.width * 0.78,
-        size.height * 0.42,
+        size.width * 0.80,
+        size.height * 0.50,
         size.width,
-        size.height * 0.72,
+        size.height * 0.80,
       )
       ..lineTo(size.width, 0)
       ..close();
 
-    canvas.drawPath(path, paint);
+    canvas.drawPath(backPath, backPaint);
+
+    // ស្រទាប់ទី ១ (ខាងលើ ពណ៌ខៀវភ្លឺ)
+    final Paint frontPaint = Paint()..color = frontColor;
+    final Path frontPath = Path()
+      ..lineTo(0, size.height * 0.62)
+      ..quadraticBezierTo(
+        size.width * 0.25,
+        size.height * 0.90,
+        size.width * 0.52,
+        size.height * 0.64,
+      )
+      ..quadraticBezierTo(
+        size.width * 0.78,
+        size.height * 0.38,
+        size.width,
+        size.height * 0.68,
+      )
+      ..lineTo(size.width, 0)
+      ..close();
+
+    canvas.drawPath(frontPath, frontPaint);
   }
 
   @override
   bool shouldRepaint(covariant _TopWavePainter oldDelegate) {
-    return oldDelegate.color != color;
+    return oldDelegate.frontColor != frontColor;
   }
 }

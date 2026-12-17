@@ -26,8 +26,8 @@ class _Onboarding4State extends State<Onboarding4> {
     final bool isActive = index == _activeIndex;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 4),
-      width: 12,
-      height: 12,
+      width: 10,
+      height: 10,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: isActive ? AppColors.gradientStart : const Color(0xFFB8C4CE),

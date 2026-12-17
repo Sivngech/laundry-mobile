@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:luandry_app/pages/onboarding3.dart';
+import 'package:luandry_app/pages/welcome.dart';
 import 'package:luandry_app/theme/app_color.dart';
 import 'package:luandry_app/theme/app_text.dart';
 
@@ -7,29 +8,24 @@ class onboarding2 extends StatefulWidget {
   const onboarding2({super.key});
 
   @override
-  State<onboarding2> createState() => _Onboarding2State();
+  State<onboarding2> createState() => _Onboarding2();
 }
 
-class _Onboarding2State extends State<onboarding2> {
+class _Onboarding2 extends State<onboarding2> {
   // 0 = dot ទី១ (active), 1 = dot ទី២, 2 = dot ទី៣
   int _activeIndex = 0;
 
   void _onSkip() {
-    // TODO: ភ្ជាប់ទៅទំព័រមេ ឬទំព័របន្ទាប់ពេលចុច Skip
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const WelcomeScreen()),
+    );
   }
 
   void _onNext() {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const Onboarding3(),
-        // ) {
-        //   if (_activeIndex < 2) {
-        //     _activeIndex++;
-        //   } else {
-        //     // TODO: ភ្ជាប់ទៅទំព័របន្ទាប់ពេលចប់ slide
-        //   }
-      ),
+      MaterialPageRoute(builder: (context) => const Onboarding3()),
     );
   }
 
@@ -37,8 +33,8 @@ class _Onboarding2State extends State<onboarding2> {
     final bool isActive = index == _activeIndex;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 4),
-      width: 12,
-      height: 12,
+      width: 10,
+      height: 10,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: isActive ? AppColors.gradientStart : const Color(0xFFB8C4CE),
