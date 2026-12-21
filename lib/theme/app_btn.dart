@@ -13,6 +13,9 @@ class AppButton extends StatelessWidget {
     required this.text,
     required this.onPressed,
     this.backgroundColor = AppColors.primary,
+  
+
+
   });
 
   @override
@@ -30,7 +33,10 @@ class AppButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(10),
           ),
         ),
-        child: Text(text, style: AppText.button),
+                child: Text(
+               text,
+          style: AppText.button,
+),
       ),
     );
   }

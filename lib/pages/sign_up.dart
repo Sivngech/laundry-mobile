@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:luandry_app/theme/app_btn.dart';
 import 'package:luandry_app/theme/app_color.dart';
 import 'package:luandry_app/theme/app_text.dart';
-
+import 'package:luandry_app/pages/homeScreen.dart';
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
 
@@ -77,6 +77,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
         _confirmPasswordError == null;
 
     if (!isValid) return;
+
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+      builder: (context) => const HomeScreen(),
+     ),
+    );
 
     // TODO: ភ្ជាប់ទៅ screen បន្ទាប់ពេលទិន្នន័យត្រឹមត្រូវ
   }
