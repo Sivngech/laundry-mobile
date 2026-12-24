@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:luandry_app/pages/sign_up.dart';
+import 'package:luandry_app/pages/login.dart';
 import 'package:luandry_app/theme/app_btn.dart';
 import 'package:luandry_app/theme/app_color.dart';
 import 'package:luandry_app/theme/app_text.dart';
@@ -17,6 +18,10 @@ class WelcomeScreen extends StatelessWidget {
 
   void _onLogin(BuildContext context) {
     // TODO: ភ្ជាប់ទៅទំព័រ Login (04 Login)
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const LoginScreen()),
+    );
   }
 
   @override
