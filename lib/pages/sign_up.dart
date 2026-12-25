@@ -1,10 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:luandry_app/pages/homeScreen.dart';
+import 'package:luandry_app/pages/login.dart';
 import 'package:luandry_app/theme/app_btn.dart';
 import 'package:luandry_app/theme/app_color.dart';
 import 'package:luandry_app/theme/app_text.dart';
-import 'package:luandry_app/pages/homeScreen.dart';
+
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
 
@@ -78,19 +80,23 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
     if (!isValid) return;
 
-
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(
-      builder: (context) => const HomeScreen(),
-     ),
+      MaterialPageRoute(builder: (context) => const HomeScreen()),
     );
+  }
 
-    // TODO: ភ្ជាប់ទៅ screen បន្ទាប់ពេលទិន្នន័យត្រឹមត្រូវ
+  void _onGoogleSignIn() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Google Sign-In is not connected yet.')),
+    );
   }
 
   void _onLoginTap() {
-    // TODO: ភ្ជាប់ទៅទំព័រ Login
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const LoginScreen()),
+    );
   }
 
   Widget _buildInputField({
@@ -169,33 +175,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
           ),
         ],
       ],
-    );
-  }
-
-  Widget _buildSocialButton({
-    required Widget child,
-    required VoidCallback onTap,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
-      child: Container(
-        width: 46,
-        height: 46,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(10),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.06),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        child: child,
-      ),
     );
   }
 
@@ -342,53 +321,38 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      _buildSocialButton(
-                        onTap: () {},
-                        child: Container(
-                          width: 30,
-                          height: 30,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF1877F2),
-                            borderRadius: BorderRadius.circular(7),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 48,
+                    child: OutlinedButton(
+                      onPressed: _onGoogleSignIn,
+                      style: OutlinedButton.styleFrom(
+                        backgroundColor: AppColors.white,
+                        foregroundColor: const Color(0xFF1E293B),
+                        side: const BorderSide(color: Color(0xFFDCEAF5)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          SizedBox(
+                            width: 22,
+                            height: 22,
+                            child: CustomPaint(painter: _GoogleLogoPainter()),
                           ),
-                          child: const Text(
-                            'f',
+                          const SizedBox(width: 10),
+                          const Text(
+                            'Continue with Google',
                             style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 22,
-                              fontWeight: FontWeight.w800,
-                              height: 1.05,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
-                        ),
+                        ],
                       ),
-                      const SizedBox(width: 22),
-                      _buildSocialButton(
-                        onTap: () {},
-                        child: SizedBox(
-                          width: 24,
-                          height: 24,
-                          child: CustomPaint(painter: _GoogleLogoPainter()),
-                        ),
-                      ),
-                      const SizedBox(width: 22),
-                      _buildSocialButton(
-                        onTap: () {},
-                        child: const CircleAvatar(
-                          radius: 15,
-                          backgroundColor: Color(0xFF2AABEE),
-                          child: Icon(
-                            Icons.send_rounded,
-                            color: Colors.white,
-                            size: 16,
-                          ),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                   const SizedBox(height: 18),
                   const Text(
@@ -399,16 +363,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
                   ),
                   const SizedBox(height: 2),
-                  GestureDetector(
+                  InkWell(
                     onTap: _onLoginTap,
-                    child: const Text(
-                      'Login',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.primary,
-                        decoration: TextDecoration.underline,
-                        decorationColor: AppColors.primary,
+                    borderRadius: BorderRadius.circular(6),
+                    child: const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      child: Text(
+                        'Login',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.primary,
+                          decoration: TextDecoration.underline,
+                          decorationColor: AppColors.primary,
+                        ),
                       ),
                     ),
                   ),
@@ -426,47 +394,100 @@ class _SignUpScreenState extends State<SignUpScreen> {
 class _GoogleLogoPainter extends CustomPainter {
   double _degToRad(double deg) => deg * (math.pi / 180.0);
 
+  Path _sectorPath({
+    required Offset center,
+    required double outerRadius,
+    required double innerRadius,
+    required double startDeg,
+    required double sweepDeg,
+  }) {
+    final Rect outerRect = Rect.fromCircle(center: center, radius: outerRadius);
+    final Rect innerRect = Rect.fromCircle(center: center, radius: innerRadius);
+
+    final Path outerArc = Path()
+      ..moveTo(center.dx, center.dy)
+      ..arcTo(outerRect, _degToRad(startDeg), _degToRad(sweepDeg), false)
+      ..close();
+
+    final Path hole = Path()..addOval(innerRect);
+    return Path.combine(PathOperation.difference, outerArc, hole);
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
     final double w = size.width;
     final double h = size.height;
-    final double strokeWidth = w * 0.20;
-    final Rect rect = Rect.fromLTWH(
-      strokeWidth / 2 + 1,
-      strokeWidth / 2 + 1,
-      w - strokeWidth - 2,
-      h - strokeWidth - 2,
-    );
+    final Offset center = Offset(w / 2, h / 2);
+    final double outerRadius = math.min(w, h) * 0.48;
+    final double innerRadius = math.min(w, h) * 0.27;
 
-    final Paint paint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.butt;
-
-    paint.color = const Color(0xFFEA4335);
-    canvas.drawArc(rect, _degToRad(-135), _degToRad(95), false, paint);
-
-    paint.color = const Color(0xFFFBBC05);
-    canvas.drawArc(rect, _degToRad(130), _degToRad(90), false, paint);
-
-    paint.color = const Color(0xFF34A853);
-    canvas.drawArc(rect, _degToRad(40), _degToRad(90), false, paint);
-
-    paint.color = const Color(0xFF4285F4);
-    canvas.drawArc(rect, _degToRad(-40), _degToRad(80), false, paint);
-
-    final Paint barPaint = Paint()
-      ..color = const Color(0xFF4285F4)
-      ..style = PaintingStyle.fill;
-    canvas.drawRect(
-      Rect.fromLTWH(
-        w * 0.50,
-        h * 0.50 - strokeWidth / 2,
-        w * 0.44,
-        strokeWidth,
+    canvas.drawPath(
+      _sectorPath(
+        center: center,
+        outerRadius: outerRadius,
+        innerRadius: innerRadius,
+        startDeg: -152,
+        sweepDeg: 108,
       ),
-      barPaint,
+      Paint()..color = const Color(0xFFEA4335),
     );
+
+    canvas.drawPath(
+      _sectorPath(
+        center: center,
+        outerRadius: outerRadius,
+        innerRadius: innerRadius,
+        startDeg: 128,
+        sweepDeg: 92,
+      ),
+      Paint()..color = const Color(0xFFFBBC05),
+    );
+
+    canvas.drawPath(
+      _sectorPath(
+        center: center,
+        outerRadius: outerRadius,
+        innerRadius: innerRadius,
+        startDeg: 40,
+        sweepDeg: 88,
+      ),
+      Paint()..color = const Color(0xFF34A853),
+    );
+
+    canvas.drawPath(
+      _sectorPath(
+        center: center,
+        outerRadius: outerRadius,
+        innerRadius: innerRadius,
+        startDeg: -10,
+        sweepDeg: 50,
+      ),
+      Paint()..color = const Color(0xFF4285F4),
+    );
+
+    final double barHeight = (outerRadius - innerRadius) * 0.96;
+    final double barTop = center.dy - barHeight * 0.14;
+    final Rect barRect = Rect.fromLTWH(
+      center.dx - innerRadius * 0.05,
+      barTop,
+      outerRadius + innerRadius * 0.05,
+      barHeight,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndCorners(
+        barRect,
+        topRight: const Radius.circular(2.0),
+        bottomRight: const Radius.circular(2.0),
+      ),
+      Paint()..color = const Color(0xFF4285F4),
+    );
+
+    final Path topCut = Path()
+      ..moveTo(center.dx + outerRadius * 0.52, barTop - 1)
+      ..lineTo(center.dx + outerRadius + 1, barTop - 1)
+      ..lineTo(center.dx + outerRadius + 1, barTop + barHeight * 0.34)
+      ..close();
+    canvas.drawPath(topCut, Paint()..color = AppColors.white);
   }
 
   @override
